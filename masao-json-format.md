@@ -96,6 +96,7 @@ In older versions, version string MUST fall back to `"fx16"`.
 `<layer-object>`:
 
     {
+      "id": "main", // id of this layer (optional)
       "z": 0, // z-index number
       "stage": 1, // stage number.
       "type": "mapchip", // layer type. "mapchip" or "image"
