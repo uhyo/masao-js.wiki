@@ -114,6 +114,8 @@ In older versions, version string MUST fall back to `"fx16"`.
 
 `map` is an array of arrays of integer. An integer corresponds to an ASCII code of previous map definitions (e.g. 65 === 'A'), with the exception that both 0 and 46 mean '.'.
 
+There *MUST* be exactly one *main layer* for each stage.
+
 If more than one *mapchip layers* are defined, an implementation can ignore the second and later ones.
 
 **script**:
