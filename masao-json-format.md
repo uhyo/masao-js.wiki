@@ -76,8 +76,11 @@ The `script` code should define `userJSCallback` global variable to work.
       },
       "map": {
         "size": {
-          "x": 180,
-          "y": 30
+          // define the size of each stage.
+          "1": {
+            "x": 180,
+            "y": 30
+          }
         },
         "data": [
           <layer-object>,
