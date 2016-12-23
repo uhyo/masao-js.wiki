@@ -97,25 +97,23 @@ In older versions, version string MUST fall back to `"fx16"`.
 
     {
       "id": "main", // id of this layer (optional)
-      "z": 0, // z-index number
       "stage": 1, // stage number.
-      "type": "mapchip", // layer type. "mapchip" or "image"
-      "image": "mapchip.gif", // image file used for this layer.
+      "type": "main", // layer type. "main" or "mapchip"
       "map": [
         [0, 0, 0, 0, 20, 20, 20, ...],
         ...
       ]
     }
 
-The `z` value is an integer. If it is `0`, then this layer is a *main layer*; otherwise it is a *background layer*.
+The `z` value is an integer. If this layer is a *main layer* (defined below), it *MUST* be 0.
 
-`stage` is stage number(s) that this layer applies. Integer or Array of integer.
+`stage` is stage number (of integer) that this layer applies. Integer or Array of integer. The first stage is 1.
 
-`type` is `"mapchip"` or `"image`". When it is `"mapchip"`, the layer is a *mapchip layer*, defined by chips located at each position of the map. When it is `"image`", the layer is an *image layer*.
+`type` is one of `"main"`, `"mapchip"`. When it is `"main"`, the layer is a *main layer*. When it is `"mapchip"`, the layer is a *mapchip layer*
 
-`image` is a file path. When `type == "mapchip"`, indicated file is used as a mapchip image. When `type == "image"`, used as a background image.
+`map` is an array of arrays of integer. An integer corresponds to an ASCII code of previous map definitions (e.g. 65 === 'A'), with the exception that both 0 and 46 mean '.'.
 
-`map` can only exist when `type == "mapchip"`. An array of arrays of integer.
+If more than one *mapchip layers* are defined, an implementation can ignore the second and later ones.
 
 **script**:
 
