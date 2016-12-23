@@ -105,8 +105,6 @@ In older versions, version string MUST fall back to `"fx16"`.
       ]
     }
 
-The `z` value is an integer. If this layer is a *main layer* (defined below), it *MUST* be 0.
-
 `stage` is stage number (of integer) that this layer applies. Integer or Array of integer. The first stage is 1.
 
 `type` is one of `"main"`, `"mapchip"`. When it is `"main"`, the layer is a *main layer*. When it is `"mapchip"`, the layer is a *mapchip layer*
