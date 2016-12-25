@@ -75,15 +75,8 @@ The `script` code should define `userJSCallback` global variable to work.
         ...
       },
       "map": {
-        "size": {
-          // define the size of each stage.
-          "1": {
-            "x": 180,
-            "y": 30
-          }
-        },
-        "data": [
-          <layer-object>,
+        "stages": [
+          <stage-object>,
           ...
         ]
       },
@@ -96,11 +89,24 @@ The `script` code should define `userJSCallback` global variable to work.
 
 In older versions, version string MUST fall back to `"fx16"`.
 
+`<stage-object>`:
+
+    {
+      "size": {
+        "x": 180,
+        "y": 30
+      },
+      "layers": [
+        <layer-object>,
+        ...
+      ]
+    }
+
+
 `<layer-object>`:
 
     {
       "id": "main", // id of this layer (optional)
-      "stage": 1, // stage number.
       "type": "main", // layer type. "main" or "mapchip"
       "map": [
         [0, 0, 0, 0, 20, 20, 20, ...],
@@ -108,11 +114,9 @@ In older versions, version string MUST fall back to `"fx16"`.
       ]
     }
 
-`stage` is stage number (of integer) that this layer applies. The first stage is 1.
-
 `type` is one of `"main"`, `"mapchip"`. When it is `"main"`, the layer is a *main layer*. When it is `"mapchip"`, the layer is a *mapchip layer*
 
-`map` is an array of arrays of integer. An integer corresponds to an ASCII code of previous map definitions (e.g. 65 === 'A'), with the exception that both 0 and 46 mean '.'.
+`map` is an array of arrays of (integer or string).
 
 There *MUST* be exactly one *main layer* for each stage.
 
