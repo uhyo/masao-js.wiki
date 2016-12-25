@@ -78,7 +78,11 @@ The `script` code should define `userJSCallback` global variable to work.
         "stages": [
           <stage-object>,
           ...
-        ]
+        ],
+        "customParts": {
+          "partsName": <customparts-object>,
+          ...
+        }
       },
       "script": "/* JavaScript code */" //optional
     }
@@ -121,6 +125,15 @@ In older versions, version string MUST fall back to `"fx16"`.
 There *MUST* be exactly one *main layer* for each stage.
 
 If more than one *mapchip layers* are defined, an implementation can ignore the second and later ones.
+
+`<customparts-object>`:
+
+    {
+      "extends": 85,  // number (athletic number) or string (custom parts id)
+      "properties": {
+        ...
+      }
+    }
 
 **script**:
 
