@@ -60,7 +60,7 @@ The `script` code should define `userJSCallback` global variable to work.
 ## changelog
 - add script support
 
-# draft-4 (editing)
+# draft-4
     {
       "masao-json-format-version":"draft-4",
       "version": "2.8", //version string
@@ -74,17 +74,8 @@ The `script` code should define `userJSCallback` global variable to work.
         "param2-name": "param2-value",
         ...
       },
-      "map": {
-        "stages": [
-          <stage-object>,
-          ...
-        ],
-        "customParts": {
-          "partsName": <customparts-object>,
-          ...
-        }
-      },
-      "script": "/* JavaScript code */" //optional
+      "script": "/* JavaScript code */", //optional
+      "advanced-map": <advanced-map-object>
     }
 
 **version string**:
@@ -93,48 +84,8 @@ The `script` code should define `userJSCallback` global variable to work.
 
 In older versions, version string MUST fall back to `"fx16"`.
 
-`<stage-object>`:
-
-    {
-      "size": {
-        "x": 180,
-        "y": 30
-      },
-      "layers": [
-        <layer-object>,
-        ...
-      ]
-    }
-
-
-`<layer-object>`:
-
-    {
-      "id": "main", // id of this layer (optional)
-      "type": "main", // layer type. "main" or "mapchip"
-      "map": [
-        [0, 0, 0, 0, 20, 20, 20, ...],
-        ...
-      ]
-    }
-
-`type` is one of `"main"`, `"mapchip"`. When it is `"main"`, the layer is a *main layer*. When it is `"mapchip"`, the layer is a *mapchip layer*
-
-`map` is an array of arrays of (integer or string).
-
-There *MUST* be exactly one *main layer* for each stage.
-
-If more than one *mapchip layers* are defined, an implementation can ignore the second and later ones.
-
-`<customparts-object>`:
-
-    {
-      "extends": 85,  // number (athletic number) or string (custom parts id)
-      "properties": {
-        ...
-      }
-    }
-
 **script**:
 
 The `script` code should define `userJSCallback` global variable to work.
+
+`<advanced-map-object>`: See [the version 3 map data specification (revision 9901555)](https://github.com/Ryo-9399/mc_canvas/wiki/%E7%AC%AC3%E7%89%88%E3%83%9E%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%82%BF%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/99015556331d265fb3e0878e59fb2bd79820312d).
