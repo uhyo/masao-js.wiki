@@ -75,7 +75,7 @@ The `script` code should define `userJSCallback` global variable to work.
         ...
       },
       "script": "/* JavaScript code */", //optional
-      "advanced-map": <advanced-map-object>
+      "advance-map": <advance-map-object>
     }
 
 **version string**:
@@ -88,4 +88,4 @@ In older versions, version string MUST fall back to `"fx16"`.
 
 The `script` code should define `userJSCallback` global variable to work.
 
-`<advanced-map-object>`: See [the version 3 map data specification (revision 9901555)](https://github.com/Ryo-9399/mc_canvas/wiki/%E7%AC%AC3%E7%89%88%E3%83%9E%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%82%BF%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/99015556331d265fb3e0878e59fb2bd79820312d).
+`<advance-map-object>`: See [the version 3 map data specification (revision 9901555)](https://github.com/Ryo-9399/mc_canvas/wiki/%E7%AC%AC3%E7%89%88%E3%83%9E%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%82%BF%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/99015556331d265fb3e0878e59fb2bd79820312d).
